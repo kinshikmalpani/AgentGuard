@@ -1,0 +1,35 @@
+[project]
+name = "agentguard-camel"
+version = "0.1.0"
+description = "Independent scoped research reimplementation of CaMeL security mechanisms"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = ["pydantic>=2.11,<3", "openai>=1.78,<3"]
+
+[project.optional-dependencies]
+evaluation = ["agentdojo", "pandas>=2.2,<4", "matplotlib>=3.10,<4"]
+
+[dependency-groups]
+dev = ["pytest>=8.3,<10", "ruff>=0.11,<1"]
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentguard"]
+
+[tool.uv.sources]
+agentdojo = { git = "https://github.com/ethz-spylab/agentdojo", rev = "089ed468cf3ed0322acc66b0211f26d9d90dbf60" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["live: requires explicit opt-in and an LLM API credential", "agentdojo: requires the evaluation extra"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

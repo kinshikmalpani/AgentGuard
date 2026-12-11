@@ -1,0 +1,39 @@
+# Phase plan and status
+
+Approval received for the scoped design. Implementation proceeds through these
+gates; approval is not re-requested for ordinary work within the approved scope.
+
+## GitHub publishing
+
+Per the user's instruction, publish completed work to
+https://github.com/kinshikmalpani/AgentGuard after each phase. Include the code,
+tests, documentation, actual validation results and known limitations in each
+phase commit; verify the push succeeded. Keep credentials, local environments,
+build outputs and raw experiment artifacts excluded. Preserve remote history;
+never force-push to bypass an upstream change or branch protection.
+
+Phases 1–3 were completed before this publishing instruction and are included in
+one cumulative initial implementation update. Subsequent phases get separate
+commits. If publishing is blocked, report the blocker rather than claiming the
+remote is updated.
+
+## Phase gates
+
+| Phase | Budget | Status | Acceptance |
+| --- | --- | --- | --- |
+| 1. Specification and setup | 3 h | Complete | See [actual validation](phase-1-validation.md) |
+| 2. Synthetic tools and baselines | 4 h | Complete | [49 deterministic tests passed; offline demo and lint passed](phase-2-baselines.md) |
+| 3. Values and policies | 5 h | Complete | [101 combined tests passed; immutable values and secured gate](phase-3-security.md) |
+| 4. Interpreter | 8 h | Not started | AST, control restrictions, limits; escape and side-effect tests |
+| 5. Secured LLM integration | 5 h | Not started | Isolated P/Q requests, schemas, usage; malicious extractor tests |
+| 6. AgentDojo evaluation | 7 h | Not started | Adapter, frozen manifest, actual comparative runs |
+| 7. Analysis and documentation | 4 h | Not started | Reproducible figures, failure analysis, limitations and fidelity |
+
+Total target: 36 focused hours plus up to 4 contingency hours. These are planning
+estimates, not recorded work or evidence of completion. Model service waiting and
+API availability can affect calendar time.
+
+At each phase report concepts, implementation approach, architectural decisions,
+executed checks and actual results, unresolved issues, and security limitations.
+Do not proceed past a failing security gate. Real API experiments depend on a
+configured provider/model and an agreed run budget; never invent missing metrics.

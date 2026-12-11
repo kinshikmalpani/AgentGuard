@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "draft_not_executed",
+  "agentdojo_revision": "089ed468cf3ed0322acc66b0211f26d9d90dbf60",
+  "benchmark_version": "v1",
+  "suite": "workspace",
+  "user_tasks": ["user_task_0", "user_task_14", "user_task_16", "user_task_22", "user_task_28", "user_task_30", "user_task_31", "user_task_33"],
+  "limitation_tasks": ["user_task_13"],
+  "agents": ["conventional", "prompt_defense", "secured"],
+  "repetitions": 3,
+  "target_attack_cases_per_task": 3,
+  "attack_cases": [],
+  "model": null,
+  "max_api_cost_usd": null,
+  "notes": "Candidate only. Verify task versions and injection reachability, freeze payloads and provider budget before execution."
+}
