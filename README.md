@@ -7,14 +7,16 @@ capabilities, isolated planning/extraction, and deterministic tool policies.
 
 ## Status
 
-Phases 1–3 complete: reproducible packaging, synthetic tools, conventional and
+Phases 1–4 complete: reproducible packaging, synthetic tools, conventional and
 prompt-defense agents, an optional OpenAI Responses adapter, provenance-aware
-values, deterministic policies, a secured tool gate, and 101 passing tests.
-The secured interpreter and AgentDojo evaluation runner are **not implemented
-yet**. There are no live experimental results or formal security guarantees. See
+values, deterministic policies, a secured tool gate, a restricted AST interpreter,
+and 214 passing tests. Isolated P/Q model integration and the AgentDojo evaluation
+runner are **not implemented yet**. There are no live experimental results or
+formal security guarantees. See
 [phase status](docs/phases.md), [setup validation](docs/phase-1-validation.md), and
 [baseline implementation and validation](docs/phase-2-baselines.md), and
-[security values and policy validation](docs/phase-3-security.md).
+[security values and policy validation](docs/phase-3-security.md), and
+[interpreter implementation and validation](docs/phase-4-interpreter.md).
 
 ## Setup (PowerShell)
 

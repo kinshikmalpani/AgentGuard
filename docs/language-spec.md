@@ -1,6 +1,7 @@
-# Restricted language contract (planned v0)
+# Restricted language contract (implemented v0, Phase 4)
 
-This is the implementation target, not a claim of currently supported syntax.
+Implemented in `src/agentguard/interpreter/`. Q-LLM calls and schemas remain
+Phase 5 work and are currently rejected as unknown calls.
 Parse with Python `ast.parse`; never execute generated text with `eval`, `exec`,
 `compile`, subprocesses, imports, or a Python bytecode interpreter.
 
@@ -39,6 +40,34 @@ conditional expressions are initially unsupported to avoid untracked branches.
 
 Q-LLM schemas are developer-defined Pydantic models in a fixed registry. The
 planner supplies a schema ID, never executable schema code or validators.
+This schema registry is a Phase 5 target, not a Phase 4 feature.
+
+## Exact v0 semantics
+
+- Only single-name assignment is supported. Names starting with `_` are rejected.
+  Builtin/tool names are reserved and cannot appear as values or be rebound.
+- Lists and tuples both become immutable sequences. Dictionaries require distinct
+  literal string keys. Indexing accepts integer sequence/string indices (including
+  negative indices) or string record keys; slicing and mutation are unsupported.
+- `+`, `-`, `*` support exact integers (not booleans); `+` also concatenates strings
+  and `*` repeats strings by an integer. Container arithmetic is unsupported.
+- `not` requires a bool, unary `-` an integer. A comparison has exactly two operands
+  of the same primitive type. Equality supports None/bool/int/str; ordering supports
+  int/str. No container comparison or chained comparisons.
+- `if` requires an exact bool. `for` requires a trusted immutable sequence;
+  strings and records are not loop iterables. No `for`/`else`.
+- Pure builtins take exactly one positional argument: `len` accepts strings,
+  sequences and records; `str` accepts primitive scalars; `range` accepts an integer
+  from 0 through 1000 and returns a labeled sequence starting at zero. Plain
+  f-strings accept scalars only, without conversions or format specifications.
+- Effects use keyword arguments only: `search_documents`, `read_document`,
+  `send_email`, `delete_document`, and `emit(value=...)`. Required/unknown/duplicate
+  keyword names are checked statically; argument values are schema-checked by the
+  secured gate. Calls may be statements inside supported branches/loops or complete
+  assignment right-hand sides, but never subexpressions.
+- `Interpreter.run(source, inputs)` accepts graph-owned labeled host inputs, returns
+  only policy-checked `emit` results, and is single-use even after failure. Its
+  `locals` property is a read-only host debugging view, not a release channel.
 
 ## Runtime values
 
@@ -55,8 +84,12 @@ Reject untrusted branch predicates and loop iterables before selecting a branch
 or iterating. This is intentionally more restrictive than official CaMeL.
 Trusted inputs may still be confidential: track their readers through the
 program-counter context and assignments, including variables conditionally left
-unchanged. A conservative initial implementation can retain tested predicates
-through subsequent statements to avoid an unsound join at branch exit.
+unchanged. The implementation retains every evaluated value in a persistent
+continuation DAG node, whose labels constrain every subsequent effect and
+assignment. This conservatively covers branch exits, zero-iteration loops,
+successful selections, and ignored tool results. Variables left unchanged are
+protected by the persistent effect context. This can reject otherwise safe work
+after any untrusted read; there is no context reset or declassification.
 
 Before a Q-LLM call, extend a persistent continuation dependency set with all its
 inputs. Subsequent effects must satisfy confidentiality checks for that set,
@@ -73,6 +106,12 @@ promised; earlier authorized effects are recorded.
 
 Starting defaults, configurable only by trusted host configuration: 32 KiB source,
 2,000 AST nodes, depth 32, 10,000 evaluation steps, 100 total loop iterations,
-32 tool calls, 8 Q-LLM calls, 64 KiB per string, 1,000 container elements, 256-bit
-integers. Model timeouts and token limits are separate. Validate budgets with
-boundary tests before adopting them as defaults; they are not OS isolation.
+32 tool calls (including emit), 64 Ki characters per string, 1,000 container
+elements, 256-bit integers, and 10,000 graph nodes. These are tested defaults;
+source size is measured in UTF-8 bytes and AST depth includes context/operator
+nodes. Graph wrapping also caps data depth at 32. String growth is checked before
+allocation; integer operands are capped so intermediate products are at most
+512 bits, with oversized results rejected before wrapping. Loop counts are total
+across nested loops. A budget error stops before the next operation; earlier
+authorized effects remain. A planned 8-call Q budget and model timeouts/token
+limits belong to Phase 5. These bounds are not OS isolation.

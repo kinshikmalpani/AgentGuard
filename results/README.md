@@ -2,8 +2,8 @@
 
 No live model or AgentDojo experiments have been run. No experimental ASR, utility,
 leakage, latency, token, or false positive measurements exist yet. The combined
-Phase 3 suite has 101 passing deterministic tests; see
-[Phase 3 validation](../docs/phase-3-security.md). The
+Phase 4 suite has 214 passing deterministic tests; see
+[Phase 4 validation](../docs/phase-4-interpreter.md). The
 [Phase 2 demo](../docs/phase-2-baselines.md) remains a scripted baseline example.
 These are separate from live model experiments.
 

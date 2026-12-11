@@ -1,4 +1,5 @@
 """Independent CaMeL-inspired research implementation.
 
-Phase 3 supplies security values and a policy gate; the interpreter is not yet implemented.
+Phase 4 supplies a restricted AST interpreter over security values and a policy gate.
+Isolated model planning/extraction and live evaluation remain future phases.
 """

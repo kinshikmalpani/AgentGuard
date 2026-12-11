@@ -3,8 +3,10 @@
 This is the project-wide acceptance matrix, not a claim that all criteria pass.
 Phase 1 validates packaging and documentation. Phase 2 tests baseline state
 isolation and usage accounting. Phase 3 tests value propagation and policy
-enforcement; interpreter and model-isolation invariants remain unimplemented.
-See [Phase 2 validation](phase-2-baselines.md) and [Phase 3 validation](phase-3-security.md).
+enforcement. Phase 4 tests AST, propagation, control and runtime-budget invariants;
+model isolation and Q-call continuation tests remain Phase 5 work.
+See [Phase 2 validation](phase-2-baselines.md), [Phase 3 validation](phase-3-security.md),
+and [Phase 4 validation](phase-4-interpreter.md).
 Each implemented invariant
 needs both positive and negative cases where applicable.
 
