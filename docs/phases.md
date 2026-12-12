@@ -25,7 +25,7 @@ remote is updated.
 | 2. Synthetic tools and baselines | 4 h | Complete | [49 deterministic tests passed; offline demo and lint passed](phase-2-baselines.md) |
 | 3. Values and policies | 5 h | Complete | [101 combined tests passed; immutable values and secured gate](phase-3-security.md) |
 | 4. Interpreter | 8 h | Complete | [214 combined tests passed; AST validation, propagation, control and resource limits](phase-4-interpreter.md) |
-| 5. Secured LLM integration | 5 h | Not started | Isolated P/Q requests, schemas, usage; malicious extractor tests |
+| 5. Secured LLM integration | 5 h | Complete | [281 combined tests passed; isolated P/Q requests, schemas, usage and malicious extractor tests](phase-5-models.md) |
 | 6. AgentDojo evaluation | 7 h | Not started | Adapter, frozen manifest, actual comparative runs |
 | 7. Analysis and documentation | 4 h | Not started | Reproducible figures, failure analysis, limitations and fidelity |
 

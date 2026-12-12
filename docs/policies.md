@@ -49,6 +49,14 @@ to observers, and some upstream reads mark emails as read.
 | User output | Requesting principal can read the output and relevant dependencies |
 | Q-LLM | Fixed authorized processor; no tools; bounded schema; retain full input dependencies |
 
+The Phase 5 extraction gate checks graph ownership and that the requesting
+principal can read every argument and the continuation context before contacting
+the processor. Instruction/schema must have trusted provenance and the schema
+must resolve in the fixed registry. Provider authorization for this synthetic
+principal is a host trust assumption, not a credential or grant supplied by Q.
+The processor receives only the explicit data and instruction; context labels
+constrain authorization/output metadata without sending prior payloads.
+
 Capability checks constrain permitted effects, not every possible interpretation
 of natural-language intent. Where explicit task-bound authority is needed, the
 adapter must obtain it from trusted configuration/request binding, never an

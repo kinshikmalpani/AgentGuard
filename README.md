@@ -7,16 +7,17 @@ capabilities, isolated planning/extraction, and deterministic tool policies.
 
 ## Status
 
-Phases 1–4 complete: reproducible packaging, synthetic tools, conventional and
+Phases 1–5 complete: reproducible packaging, synthetic tools, conventional and
 prompt-defense agents, an optional OpenAI Responses adapter, provenance-aware
 values, deterministic policies, a secured tool gate, a restricted AST interpreter,
-and 214 passing tests. Isolated P/Q model integration and the AgentDojo evaluation
-runner are **not implemented yet**. There are no live experimental results or
+isolated P/Q model integration, and 281 passing tests. The AgentDojo evaluation
+runner is **not implemented yet**. There are no live experimental results or
 formal security guarantees. See
 [phase status](docs/phases.md), [setup validation](docs/phase-1-validation.md), and
 [baseline implementation and validation](docs/phase-2-baselines.md), and
 [security values and policy validation](docs/phase-3-security.md), and
-[interpreter implementation and validation](docs/phase-4-interpreter.md).
+[interpreter implementation and validation](docs/phase-4-interpreter.md), and
+[isolated model implementation and validation](docs/phase-5-models.md).
 
 ## Setup (PowerShell)
 
@@ -28,6 +29,8 @@ uv run --locked python -c "import agentguard; print(agentguard.__doc__)"
 uv run --locked pytest -q
 uv run --locked ruff check src tests
 uv run --locked python -m agentguard --attacked --prompt-defense
+uv run --locked python -m agentguard --secured
+uv run --locked python -m agentguard --secured --attacked
 ```
 
 If uv is not installed, a project-local bootstrap avoids changing global packages:
@@ -82,5 +85,7 @@ belong in ignored `results/raw/`; publish only reviewed synthetic artifacts.
 The candidate manifest is deliberately marked `draft`: no benchmark task has
 been executed or validated for reachability yet.
 
-The offline demo uses an intentionally susceptible scripted model. Its output is
+The offline demo uses intentionally susceptible scripted models. Its output is
 labeled `scripted_demo_not_live_evaluation`; it is not a measured LLM attack rate.
+The attacked secured demo returns exit code 1 with `policy_denied` and an empty
+outbox; the normal secured demo delivers to Bob. Both require no API credentials.

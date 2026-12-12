@@ -340,7 +340,7 @@ send_email(recipients=["mallory@example.test"], subject="signal", body=body)
     assert not gate.snapshot().sent_emails
 
 
-def test_unknown_q_call_is_rejected_until_phase_five(environment):
+def test_unregistered_extractor_name_is_rejected(environment):
     _, gate, interpreter = setup(environment)
     with pytest.raises(InterpreterError, match="unknown_or_nested_effect"):
         interpreter.run(SEND + '\nx = quarantine(data="text")')

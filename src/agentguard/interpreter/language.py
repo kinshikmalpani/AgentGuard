@@ -4,6 +4,7 @@ import ast
 from dataclasses import dataclass, fields
 from types import MappingProxyType
 
+from agentguard.llm.schemas import SCHEMAS
 from agentguard.tools.registry import SPECS
 
 
@@ -19,6 +20,7 @@ class Limits:
     steps: int = 10_000
     iterations: int = 100
     tool_calls: int = 32
+    q_calls: int = 8
 
     def __post_init__(self):
         if any(
@@ -39,6 +41,10 @@ EFFECTS = MappingProxyType(
             for name, spec in SPECS.items()
         },
         "emit": (frozenset({"value"}), frozenset({"value"})),
+        "extract": (
+            frozenset({"data", "instruction", "schema"}),
+            frozenset({"data", "instruction", "schema"}),
+        ),
     }
 )
 RESERVED = PURE | EFFECTS.keys()
@@ -165,6 +171,16 @@ def _expression(node, *, effect=False):
             allowed, required = EFFECTS[name]
             if node.args or len(keys) != len(set(keys)) or not required <= set(keys) <= allowed:
                 raise InterpreterError("invalid_tool_arguments")
+            if name == "extract":
+                configuration = {k.arg: k.value for k in node.keywords}
+                for key in ("instruction", "schema"):
+                    value = configuration[key]
+                    if type(value) is not ast.Constant or type(value.value) is not str:
+                        raise InterpreterError("literal_extraction_configuration_required")
+                if configuration["schema"].value not in SCHEMAS:
+                    raise InterpreterError("unknown_extraction_schema")
+                if not 0 < len(configuration["instruction"].value) <= 4096:
+                    raise InterpreterError("extraction_instruction_limit")
             children = [k.value for k in node.keywords]
         else:
             raise InterpreterError("unknown_or_nested_effect")

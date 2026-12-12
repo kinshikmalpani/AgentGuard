@@ -16,19 +16,30 @@ from agentguard.interpreter.language import (
     valid_name,
     validate,
 )
+from agentguard.llm.quarantine import ExtractionError, QuarantinedExtractor
 from agentguard.security.values import Record, SecureValue
 from agentguard.tools.secured import PolicyViolation, SecuredTools
 
 
 class Interpreter:
-    def __init__(self, tools: SecuredTools, *, limits: Limits | None = None):
+    def __init__(
+        self,
+        tools: SecuredTools,
+        *,
+        limits: Limits | None = None,
+        extractor: QuarantinedExtractor | None = None,
+    ):
         self.tools = tools
         self.graph = tools.graph
+        if extractor is not None and extractor.graph is not self.graph:
+            raise ValueError("extractor_graph_mismatch")
+        self.extractor = extractor
         self.limits = limits or Limits()
         self._used = False
         self._locals: dict[str, SecureValue] = {}
         self._context: SecureValue | None = None
         self._steps = self._iterations = self._calls = 0
+        self._q_calls = 0
         self._outputs: list[SecureValue] = []
 
     def run(
@@ -39,6 +50,10 @@ class Interpreter:
         self._used = True
         try:
             tree = validate(source, self.limits)
+            if self.extractor is None and any(
+                type(node) is ast.Call and node.func.id == "extract" for node in ast.walk(tree)
+            ):
+                raise InterpreterError("extractor_unavailable")
             for name, value in (inputs or {}).items():
                 if type(name) is not str or not valid_name(name):
                     raise InterpreterError("invalid_input_name")
@@ -50,6 +65,8 @@ class Interpreter:
             raise
         except PolicyViolation:
             raise InterpreterError("policy_denied") from None
+        except ExtractionError:
+            raise InterpreterError("extraction_failed") from None
         except Exception:
             # Fail once, without leaking payloads, retrying, or attempting repair.
             raise InterpreterError("runtime_error") from None
@@ -175,6 +192,11 @@ class Interpreter:
             name = node.func.id
             if name in EFFECTS:
                 arguments = {k.arg: self._expression(k.value) for k in node.keywords}
+                if name == "extract":
+                    self._q_calls += 1
+                    if self._q_calls > self.limits.q_calls:
+                        raise InterpreterError("extraction_call_limit")
+                    return self.extractor.extract(**arguments, context=self._context)
                 self._calls += 1
                 if self._calls > self.limits.tool_calls:
                     raise InterpreterError("tool_call_limit")

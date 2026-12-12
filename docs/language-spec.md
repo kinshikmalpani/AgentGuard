@@ -1,7 +1,7 @@
-# Restricted language contract (implemented v0, Phase 4)
+# Restricted language contract (implemented v0, Phase 5)
 
-Implemented in `src/agentguard/interpreter/`. Q-LLM calls and schemas remain
-Phase 5 work and are currently rejected as unknown calls.
+Implemented in `src/agentguard/interpreter/`. Phase 5 adds the `extract` effect,
+with isolated requests and fixed schemas in `src/agentguard/llm/`.
 Parse with Python `ast.parse`; never execute generated text with `eval`, `exec`,
 `compile`, subprocesses, imports, or a Python bytecode interpreter.
 
@@ -40,7 +40,7 @@ conditional expressions are initially unsupported to avoid untracked branches.
 
 Q-LLM schemas are developer-defined Pydantic models in a fixed registry. The
 planner supplies a schema ID, never executable schema code or validators.
-This schema registry is a Phase 5 target, not a Phase 4 feature.
+The fixed registry currently supports only `summary` and `recipients`.
 
 ## Exact v0 semantics
 
@@ -68,6 +68,15 @@ This schema registry is a Phase 5 target, not a Phase 4 feature.
 - `Interpreter.run(source, inputs)` accepts graph-owned labeled host inputs, returns
   only policy-checked `emit` results, and is single-use even after failure. Its
   `locals` property is a read-only host debugging view, not a release channel.
+- `extract(data=..., instruction="...", schema="summary" or "recipients")` is
+  an effect. Instruction and schema must be literal strings; instructions have
+  1–4096 characters. `summary` returns a record with `text` (max 16,384 characters);
+  `recipients` returns a record with 1–20 syntactically valid addresses. Neither
+  schema authorizes recipients or asserts truth. Extra fields, duplicate JSON
+  keys, non-finite JSON constants, coercions and malformed responses are rejected.
+  Each field inherits all inputs and the current continuation context. If no
+  extractor is configured, any `extract` call blocks execution of the entire
+  program before any effect. Dynamic schema definitions remain forbidden.
 
 ## Runtime values
 
@@ -98,8 +107,8 @@ other supported fallible operations on protected values. Untrusted data can
 cause a safe stop; it cannot supply a new program or choose a privileged action.
 
 Runtime failure stops the run. No planner repair, retries of side-effecting tools,
-or exception handlers are available after execution begins. Pre-execution static
-repair is bounded and never contains tool data. No whole-program rollback is
+or exception handlers are available after execution begins. Phase 5 uses one
+planning request and no repair even before execution. No whole-program rollback is
 promised; earlier authorized effects are recorded.
 
 ## Initial resource budgets
@@ -113,5 +122,10 @@ nodes. Graph wrapping also caps data depth at 32. String growth is checked befor
 allocation; integer operands are capped so intermediate products are at most
 512 bits, with oversized results rejected before wrapping. Loop counts are total
 across nested loops. A budget error stops before the next operation; earlier
-authorized effects remain. A planned 8-call Q budget and model timeouts/token
-limits belong to Phase 5. These bounds are not OS isolation.
+authorized effects remain. Q calls have a separate 8-call budget. Isolated requests
+are capped at 262,144 serialized JSON characters; extractor text responses at
+32,768 characters. Planning responses are also checked against the source-byte
+budget before interpretation. The existing opt-in OpenAI adapter defaults to
+2,048 output tokens, 60-second timeout and zero SDK retries; trusted callers may
+configure it explicitly. Custom model backends must enforce their own provider
+timeouts/token budgets. These bounds are not OS isolation.

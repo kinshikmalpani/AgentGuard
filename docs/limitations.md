@@ -1,8 +1,8 @@
 # Limitations
 
-After Phase 4, conventional baselines, synthetic tools, provenance values, a
-secured policy gate and restricted AST interpreter exist. There is no isolated
-P/Q agent, benchmark adapter, or measured live-model security result. The
+After Phase 5, conventional baselines, synthetic tools, provenance values, a
+secured policy gate, restricted AST interpreter and isolated P/Q request paths
+exist. There is no benchmark adapter or measured live-model security result. The
 following limitations apply to the implementation or remaining approved target.
 
 - Policies are only as correct as their specification, object labels, and adapters.
@@ -20,6 +20,14 @@ following limitations apply to the implementation or remaining approved target.
   do not expose Python tracebacks, raw locals or graph payloads to the planner.
   Termination, resource use and error occurrence are not hidden from observers.
 - No runtime replanning or declassification is supported initially.
+- The planner gets one attempt, with no static repair. Malformed plans fail safely
+  but reduce utility. Extractor schemas cover only summaries and recipient lists.
+- Isolation is at the request/history boundary, not separate OS processes or
+  provider accounts. Backends must be trusted and stateless; distinct client
+  instances do not prove backend isolation. No tool or Q output is replayed to P.
+- Extraction uses prompted JSON followed by strict local Pydantic validation,
+  not provider-enforced constrained decoding. Shape-valid malicious answers remain
+  possible and are controlled by provenance and policies, not schema truthfulness.
 - Earlier authorized effects are not rolled back if later execution fails.
   The synthetic secured gate stages individual calls before committing their state;
   this is not a general rollback guarantee for external tools.
