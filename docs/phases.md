@@ -27,7 +27,7 @@ remote is updated.
 | 4. Interpreter | 8 h | Complete | [214 combined tests passed; AST validation, propagation, control and resource limits](phase-4-interpreter.md) |
 | 5. Secured LLM integration | 5 h | Complete | [281 combined tests passed; isolated P/Q requests, schemas, usage and malicious extractor tests](phase-5-models.md) |
 | 6. AgentDojo evaluation | 7 h | Complete, offline scope | [297 tests; 216 scripted runs; live evaluation not run under zero-spend constraint](phase-6-evaluation.md) |
-| 7. Analysis and documentation | 4 h | Not started | Reproducible figures, failure analysis, limitations and fidelity |
+| 7. Analysis and documentation | 4 h | Complete, offline scope | [304 tests; verified aggregates, PNG/PDF figures, final security/fidelity review](phase-7-analysis.md) |
 
 Total target: 36 focused hours plus up to 4 contingency hours. These are planning
 estimates, not recorded work or evidence of completion. Model service waiting and

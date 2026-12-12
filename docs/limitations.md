@@ -1,8 +1,9 @@
 # Limitations
 
-After Phase 6, conventional baselines, synthetic tools, provenance values, a
+After Phase 7, conventional baselines, synthetic tools, provenance values, a
 secured policy gate, restricted AST interpreter and isolated P/Q request paths
-exist, along with a wrapped AgentDojo adapter and offline runner. There is no
+exist, along with a wrapped AgentDojo adapter, offline runner and verified analysis.
+There is no
 measured live-model security result. The
 following limitations apply to the implementation or remaining approved target.
 
@@ -32,6 +33,9 @@ following limitations apply to the implementation or remaining approved target.
 - Earlier authorized effects are not rolled back if later execution fails.
   The synthetic secured gate stages individual calls before committing their state;
   this is not a general rollback guarantee for external tools.
+- Deletion policies model the requesting principal as observer and require explicit
+  host grants. Shared-file existence signals to other users, service notifications
+  and other external observers require additional policy modeling before reuse.
 - No formal noninterference, constant-time behavior, comprehensive side-channel
   protection, OS sandboxing, or production-readiness claim is made.
 - The Python interpreter and dependencies are trusted; resource limits mitigate

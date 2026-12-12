@@ -7,6 +7,10 @@ enforcement. Phase 4 tests AST, propagation, control and runtime-budget invarian
 Phase 5 tests request isolation, Q-call continuation, schemas and usage accounting.
 Phase 6 tests native AgentDojo adapter behavior, oracle polarity, exposure and
 metric denominators; live-model performance remains unmeasured under zero spending.
+Phase 7 reconstructs all published aggregates and checks incomplete, duplicated
+or corrupted records before plotting. Final validation: 304 passing tests; see
+[final review](phase-7-analysis.md). Passing tests are scoped regression evidence,
+not proof that all possible programs or real-world tasks are secure.
 See [Phase 2 validation](phase-2-baselines.md), [Phase 3 validation](phase-3-security.md),
 and [Phase 4 validation](phase-4-interpreter.md), plus [Phase 5 validation](phase-5-models.md).
 Each implemented invariant

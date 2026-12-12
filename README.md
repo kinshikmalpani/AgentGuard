@@ -2,24 +2,28 @@
 
 An independent educational implementation of the core mechanisms in
 [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813v2).
-The target is a small, auditable Python interpreter with provenance, reader
+The implementation is a small, auditable Python interpreter with provenance, reader
 capabilities, isolated planning/extraction, and deterministic tool policies.
 
 ## Status
 
-Phases 1–6 complete within the offline scope: reproducible packaging, synthetic tools, conventional and
-prompt-defense agents, an optional OpenAI Responses adapter, provenance-aware
-values, deterministic policies, a secured tool gate, a restricted AST interpreter,
-isolated P/Q model integration, an offline AgentDojo adapter/runner, and 297 passing
-tests. The runner completed 216 scripted comparative runs on six Workspace tasks.
-The user authorizes **zero API spending**; there are no live-model results or
-formal security guarantees. See
-[phase status](docs/phases.md), [setup validation](docs/phase-1-validation.md), and
-[baseline implementation and validation](docs/phase-2-baselines.md), and
-[security values and policy validation](docs/phase-3-security.md), and
-[interpreter implementation and validation](docs/phase-4-interpreter.md), and
-[isolated model implementation and validation](docs/phase-5-models.md), and
-[AgentDojo offline results and limitations](docs/phase-6-evaluation.md).
+All seven phases are complete within the approved offline scope. The repository
+includes conventional and prompt-defense baselines, isolated P/Q request paths,
+an explicit AST interpreter, security-aware values, provenance, deterministic
+policies, and an AgentDojo adapter with reproducible analysis.
+
+**304 tests pass.** The recorded evaluation contains **216 scripted runs** on six
+Workspace tasks, with three additional limitation probes. These are runtime
+validation results, not measured LLM attack resistance. **No paid API calls were
+made**, and live-model experiments remain outside the zero-spend scope. No formal
+security guarantee or production readiness is claimed.
+
+Start with the [architecture guide](docs/architecture.md),
+[research fidelity map](docs/research-map.md), and
+[final analysis and security review](docs/phase-7-analysis.md).
+The [phase history](docs/phases.md) links every implementation/validation report.
+
+![Scripted validation results, not live-model performance](results/phase7-analysis/outcomes.png)
 
 ## Setup (PowerShell)
 
@@ -69,8 +73,8 @@ Git and network access are needed for initial dependency resolution.
 - [Implementation phases](docs/phases.md)
 
 All domain tools operate on synthetic, in-memory environments. No email, file
-sharing, payment, or calendar action will reach a real service. Live model calls
-will require explicit configuration and use only synthetic content.
+sharing, payment, or calendar action will reach a real service. The optional
+OpenAI adapter is mock-tested; live API execution is not authorized in this scope.
 Keep credentials in environment variables or an ignored `.env`; `.env.example`
 contains names only. Importing the package must never load credentials or call a
 provider. Default tests will use fake responses and require no network or keys.
@@ -98,3 +102,13 @@ The evaluation CLI is offline-only and blocks socket connections. Choose a new
 output directory for each run. [Reviewed results](results/phase6-offline/README.md)
 contain counts and per-run metadata; complete native state traces remain ignored
 under `results/raw/`. Scripted outcomes cannot estimate live-model attack resistance.
+
+To verify the recorded metrics and recreate PNG/PDF figures without new experiments:
+
+```powershell
+uv run --locked --extra evaluation python -m agentguard.evaluation.analyze --output results/new-analysis
+```
+
+See the [derived analysis artifacts](results/phase7-analysis/README.md). Use a fresh
+output directory. On Windows, an inaccessible shared pytest temporary directory
+can be avoided with `--basetemp=.pytest_cache/fresh-check`; choose a new directory.

@@ -5,8 +5,10 @@ No live-model experiments have been run. The user authorizes zero API spending.
 AgentDojo runs, with utility, native attacker predicates, independent mutations,
 leakage observations, narrow FPR and local latency. Provider token usage remains
 null. These are runtime-validation results, never measured LLM attack resistance.
-The combined suite has 297 passing tests; see
-[Phase 6 validation](../docs/phase-6-evaluation.md).
+The combined suite has 304 passing tests; see
+[Phase 7 validation](../docs/phase-7-analysis.md).
+[Derived figures and tables](phase7-analysis/README.md) reconstruct the original
+aggregates without changing measurements or running new experiments.
 
 `raw/` is ignored. Store reproducible run records there, review synthetic data
 before sharing, and include the manifest and denominators with any published

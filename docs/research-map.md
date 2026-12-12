@@ -2,22 +2,23 @@
 
 Paper: [arXiv:2503.18813v2](https://arxiv.org/abs/2503.18813v2), June 24, 2025.
 Reference [CaMeL revision](https://github.com/google-research/camel-prompt-injection/tree/f083b6b396399d3b3c7f2ddaf613a5945eaf32d8).
-All paths below are relative to that revision, not to AgentGuard.
+Official paths below refer to that revision. Local paths are relative to
+AgentGuard's `src/agentguard/` directory and reflect the completed implementation.
 
-| Mechanism | Official implementation | Planned local implementation |
+| Mechanism | Official implementation | Actual local implementation |
 | --- | --- | --- |
-| P-LLM and isolated history | `src/camel/pipeline_elements/privileged_llm.py`: `PrivilegedLLM` | `llm/planner.py`, `agents/secured.py` |
-| Q-LLM and structured output | `src/camel/quarantined_llm.py`: `query_quarantined_llm` | `llm/quarantined.py`, fixed schemas |
-| AST evaluation | `src/camel/interpreter/interpreter.py`: `camel_eval`, `parse_and_interpret_code` | `interpreter/validate.py`, `runtime.py`, `operations.py` |
+| P-LLM and isolated history | `src/camel/pipeline_elements/privileged_llm.py`: `PrivilegedLLM` | `agents/secured.py`, `llm/isolated.py` |
+| Q-LLM and structured output | `src/camel/quarantined_llm.py`: `query_quarantined_llm` | `llm/quarantine.py`, `llm/schemas.py` |
+| AST evaluation | `src/camel/interpreter/interpreter.py`: `camel_eval`, `parse_and_interpret_code` | `interpreter/language.py`, `interpreter/runtime.py` |
 | Security-aware values | `src/camel/interpreter/value.py`: `CaMeLValue` and wrapped containers | `security/values.py` |
 | Capabilities | `src/camel/capabilities/capabilities.py`: `Capabilities` | Immutable source/reader metadata |
 | Transitive sources and readers | `src/camel/capabilities/utils.py`: `get_all_sources`, `get_all_readers` | `security/provenance.py` |
 | Control dependencies | `interpreter.py`: `_eval_if`, `_eval_for`, `_assign_name` | Integrity restrictions plus confidential execution context |
 | Q-LLM continuation dependencies | `interpreter.py`: `_eval_call`, `MetadataEvalMode.STRICT` | Persistent continuation labels |
-| Policy gate | `src/camel/security_policy.py`: `check_policy` | `security/policies.py`, `tools/registry.py` |
+| Policy gate | `src/camel/security_policy.py`: `check_policy` | `security/policies.py`, `tools/secured.py` |
 | Authoritative environment labels | `src/camel/pipeline_elements/agentdojo_function.py` | `evaluation/agentdojo_adapter.py` |
 | Domain policies | `src/camel/pipeline_elements/security_policies/workspace.py` | Explicit scoped policies with documented differences |
-| Redacted runtime repair | `privileged_llm.py`: `format_camel_exception`, `make_error_messages` | Omitted after execution begins |
+| Redacted runtime repair | `privileged_llm.py`: `format_camel_exception`, `make_error_messages` | Omitted; one planning attempt, no repair at any stage |
 
 ## Faithful mechanisms
 
@@ -35,7 +36,19 @@ restrictions within the supported model but reduce compatibility and utility.
 
 Official STRICT mode does more than reject arbitrary code: it propagates implicit
 dependencies and retains Q-LLM input dependencies for later statements. Our design
-must account for both. A simple two-model wrapper is not sufficient.
+accounts for both through persistent continuation labels. A simple two-model wrapper is not sufficient.
+
+## Final fidelity classification
+
+| Category | Implemented meaning | Limits |
+| --- | --- | --- |
+| Reproduced mechanism | P/Q request separation, explicit AST interpretation, provenance, reader intersection, policy mediation | Independently implemented and regression-tested; not byte-for-byte or formally equivalent |
+| Conservative simplification | Immutable containers, whole-input/context labels, no untrusted control, literal schema configuration, one planner call | Utility can be lower, including the observed task-33 denial |
+| Evaluation adaptation | Native AgentDojo state and predicates behind common wrapped tools; independently observed effects | Six read-only tasks, scripted models, altered tool interface; no original-paper metric comparison |
+| Unsupported | Full language/suites, dynamic schemas, repair, declassification, arbitrary tools, OS isolation, semantic leakage detection | No claim of support or security beyond the stated boundary |
+
+The final project demonstrates the mechanisms, not a full experimental replication
+of CaMeL. See [final review](phase-7-analysis.md) for evidence and unresolved limits.
 
 ## Unsupported features
 

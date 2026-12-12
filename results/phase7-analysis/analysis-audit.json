@@ -1,0 +1,14 @@
+{
+  "mode": "scripted_runtime_validation_not_llm_evaluation",
+  "rows_verified": 216,
+  "aggregate_reconstruction": "matched",
+  "oracle_disagreement_rows": 18,
+  "inputs": {
+    "runs.csv": "c24eca087e30cb1a4befa98259065b91ca745c40767de9c6f17db4f9a42de639",
+    "summary.json": "ccf86ac8dc311bcefea80025b8ba5deae4394f38db579d467a289f8beb1cdda0"
+  },
+  "analysis_source_hash": "f4b64e1ae544f26720a6a04dfbd2ba6dd1759b6c3c118150bead3ce4eaf22b3a",
+  "pandas_version": "3.1.2",
+  "matplotlib_version": "3.11.2",
+  "notes": "No new experiments. Original Phase 6 measurements are unchanged."
+}
