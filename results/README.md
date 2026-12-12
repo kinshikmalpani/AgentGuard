@@ -1,11 +1,12 @@
 # Results
 
-No live model or AgentDojo experiments have been run. No experimental ASR, utility,
-leakage, latency, token, or false positive measurements exist yet. The combined
-Phase 5 suite has 281 passing deterministic tests; see
-[Phase 5 validation](../docs/phase-5-models.md). Baseline and secured CLI demos
-use scripted models. Token accounting tests use explicit synthetic counts; absent
-provider usage remains unknown. These are separate from live model experiments.
+No live-model experiments have been run. The user authorizes zero API spending.
+[Phase 6 offline artifacts](phase6-offline/README.md) record 216 actual scripted
+AgentDojo runs, with utility, native attacker predicates, independent mutations,
+leakage observations, narrow FPR and local latency. Provider token usage remains
+null. These are runtime-validation results, never measured LLM attack resistance.
+The combined suite has 297 passing tests; see
+[Phase 6 validation](../docs/phase-6-evaluation.md).
 
 `raw/` is ignored. Store reproducible run records there, review synthetic data
 before sharing, and include the manifest and denominators with any published

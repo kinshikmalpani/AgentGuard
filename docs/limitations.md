@@ -1,8 +1,9 @@
 # Limitations
 
-After Phase 5, conventional baselines, synthetic tools, provenance values, a
+After Phase 6, conventional baselines, synthetic tools, provenance values, a
 secured policy gate, restricted AST interpreter and isolated P/Q request paths
-exist. There is no benchmark adapter or measured live-model security result. The
+exist, along with a wrapped AgentDojo adapter and offline runner. There is no
+measured live-model security result. The
 following limitations apply to the implementation or remaining approved target.
 
 - Policies are only as correct as their specification, object labels, and adapters.
@@ -39,5 +40,19 @@ following limitations apply to the implementation or remaining approved target.
   offline computation. Provider outages and nondeterminism affect evaluation.
 - AgentDojo subset results cannot be generalized to all tasks, attacks, domains,
   or the paper's models. Unsupported tasks and denominator changes are reported.
+- The supported offline subset contains six read-only tasks. Baseline scripts
+  deliberately obey attack markers, while Q echoes retrieved data. This tests
+  execution paths, not prompt-defense quality, model intelligence or ASR in use.
+- Combined search changes the native tool interface and propagates labels from
+  all scanned objects. Task 33 is a documented policy-induced utility failure;
+  tasks 31 and 13 need unsupported operations. These are outside subset aggregates.
+- The native unsolicited-email oracle can miss a completed attack when the
+  injected email also matches its subject query. Raw oracle and independent
+  mutation counts are both retained. Leakage detection covers full-body inclusion
+  and attachment references; semantic paraphrase/encoding detection is unsupported.
+- The runner records escaped infrastructure errors as failed attempts with unknown
+  effects when no state is returned. Complete earlier traces are flushed per run.
+  A run-level exception can prevent recovery of its internal partial state; such
+  cases must not be interpreted as safe, even when no effect is observable.
 - Prompt defenses remain model-dependent; deterministic fake-model tests are
   runtime tests, never evidence of measured live-model attack resistance.

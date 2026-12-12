@@ -36,3 +36,9 @@ The package has its own dependencies and license notices.
 
 The synthetic fixture written for this project is original. Benchmark fixtures
 will retain their provenance and will not be renamed as original project data.
+
+Phase 6 invokes the installed AgentDojo Workspace environment, simulated runtime,
+injection substitution and evaluators at the pinned revision. The adapter, scripted
+clients and metrics are independently written. No upstream implementation or
+full fixture is vendored. Published aggregate/per-run metadata identifies the
+benchmark; ignored raw traces include native synthetic fixture snapshots.

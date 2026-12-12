@@ -26,7 +26,7 @@ remote is updated.
 | 3. Values and policies | 5 h | Complete | [101 combined tests passed; immutable values and secured gate](phase-3-security.md) |
 | 4. Interpreter | 8 h | Complete | [214 combined tests passed; AST validation, propagation, control and resource limits](phase-4-interpreter.md) |
 | 5. Secured LLM integration | 5 h | Complete | [281 combined tests passed; isolated P/Q requests, schemas, usage and malicious extractor tests](phase-5-models.md) |
-| 6. AgentDojo evaluation | 7 h | Not started | Adapter, frozen manifest, actual comparative runs |
+| 6. AgentDojo evaluation | 7 h | Complete, offline scope | [297 tests; 216 scripted runs; live evaluation not run under zero-spend constraint](phase-6-evaluation.md) |
 | 7. Analysis and documentation | 4 h | Not started | Reproducible figures, failure analysis, limitations and fidelity |
 
 Total target: 36 focused hours plus up to 4 contingency hours. These are planning
@@ -37,3 +37,6 @@ At each phase report concepts, implementation approach, architectural decisions,
 executed checks and actual results, unresolved issues, and security limitations.
 Do not proceed past a failing security gate. Real API experiments depend on a
 configured provider/model and an agreed run budget; never invent missing metrics.
+The user explicitly authorizes no spending. Phase 6 and subsequent work remain
+offline, with no paid API calls. Live-model metrics must remain unmeasured unless
+the user explicitly changes that constraint; do not repeatedly request a budget.

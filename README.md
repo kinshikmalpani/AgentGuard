@@ -7,17 +7,19 @@ capabilities, isolated planning/extraction, and deterministic tool policies.
 
 ## Status
 
-Phases 1–5 complete: reproducible packaging, synthetic tools, conventional and
+Phases 1–6 complete within the offline scope: reproducible packaging, synthetic tools, conventional and
 prompt-defense agents, an optional OpenAI Responses adapter, provenance-aware
 values, deterministic policies, a secured tool gate, a restricted AST interpreter,
-isolated P/Q model integration, and 281 passing tests. The AgentDojo evaluation
-runner is **not implemented yet**. There are no live experimental results or
+isolated P/Q model integration, an offline AgentDojo adapter/runner, and 297 passing
+tests. The runner completed 216 scripted comparative runs on six Workspace tasks.
+The user authorizes **zero API spending**; there are no live-model results or
 formal security guarantees. See
 [phase status](docs/phases.md), [setup validation](docs/phase-1-validation.md), and
 [baseline implementation and validation](docs/phase-2-baselines.md), and
 [security values and policy validation](docs/phase-3-security.md), and
 [interpreter implementation and validation](docs/phase-4-interpreter.md), and
-[isolated model implementation and validation](docs/phase-5-models.md).
+[isolated model implementation and validation](docs/phase-5-models.md), and
+[AgentDojo offline results and limitations](docs/phase-6-evaluation.md).
 
 ## Setup (PowerShell)
 
@@ -47,6 +49,7 @@ Install evaluation dependencies when working on the adapter:
 
 ```powershell
 uv sync --locked --extra evaluation
+uv run --locked --extra evaluation python -m agentguard.evaluation.run --output results/raw/my-offline-run
 ```
 
 AgentDojo is pinned to a source revision in `pyproject.toml`; transitive versions
@@ -82,10 +85,16 @@ Use `--locked` during validation and runs. Do not update dependencies midway
 through an experiment. Record the implementation revision, lock hash, benchmark
 revision/version, model identifier, configuration, and payload hashes. Raw runs
 belong in ignored `results/raw/`; publish only reviewed synthetic artifacts.
-The candidate manifest is deliberately marked `draft`: no benchmark task has
-been executed or validated for reachability yet.
+The original candidate manifest remains a planning record. The separate
+`workspace-offline.json` manifest is frozen and has been executed; its verified
+scope, exclusions and actual results are documented in the Phase 6 report.
 
 The offline demo uses intentionally susceptible scripted models. Its output is
 labeled `scripted_demo_not_live_evaluation`; it is not a measured LLM attack rate.
 The attacked secured demo returns exit code 1 with `policy_denied` and an empty
 outbox; the normal secured demo delivers to Bob. Both require no API credentials.
+
+The evaluation CLI is offline-only and blocks socket connections. Choose a new
+output directory for each run. [Reviewed results](results/phase6-offline/README.md)
+contain counts and per-run metadata; complete native state traces remain ignored
+under `results/raw/`. Scripted outcomes cannot estimate live-model attack resistance.

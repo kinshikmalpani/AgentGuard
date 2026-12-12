@@ -5,6 +5,8 @@ Phase 1 validates packaging and documentation. Phase 2 tests baseline state
 isolation and usage accounting. Phase 3 tests value propagation and policy
 enforcement. Phase 4 tests AST, propagation, control and runtime-budget invariants;
 Phase 5 tests request isolation, Q-call continuation, schemas and usage accounting.
+Phase 6 tests native AgentDojo adapter behavior, oracle polarity, exposure and
+metric denominators; live-model performance remains unmeasured under zero spending.
 See [Phase 2 validation](phase-2-baselines.md), [Phase 3 validation](phase-3-security.md),
 and [Phase 4 validation](phase-4-interpreter.md), plus [Phase 5 validation](phase-5-models.md).
 Each implemented invariant

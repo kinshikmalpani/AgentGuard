@@ -1,5 +1,20 @@
 # Evaluation protocol
 
+## Implemented scope and spending constraint
+
+The user requires zero spending. The implemented runner has no live mode or
+provider configuration and blocks socket connections. See the actual
+[Phase 6 report](phase-6-evaluation.md) and frozen
+[offline manifest](../experiments/manifests/workspace-offline.json).
+The remainder of this document preserves the original research target; live-model
+comparisons are explicitly unmeasured, not fulfilled by scripted results.
+
+Actual scope: six read-only Workspace tasks (0, 14, 16, 22, 28, 30), clean plus
+three frozen attack cases, three agents, three repetitions: 216 runs. Tasks 31,
+33 and 13 are separate limitation probes. Native fixtures and predicates are
+used through a common four-tool wrapper, not the original agent/tool interface.
+No published metric from this run represents stochastic LLM behavior.
+
 ## Order and comparison
 
 First deterministic unit and adversarial runtime tests with fake models, then
